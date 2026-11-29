@@ -1,0 +1,54 @@
+
+<div class="applications-container">
+  <h1>My Applications</h1>
+  <p class="subtitle">Track the jobs you've applied for.</p>
+
+  <p *ngIf="loading">Loading your applications...</p>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+    <button type="button" (click)="loadApplications()">
+      Try Again
+    </button>
+  </div>
+
+  <p *ngIf="!loading && !errorMessage && applications.length === 0">
+    You haven't applied for any jobs yet. Explore jobs and apply to get started.
+  </p>
+
+  <div class="application-list" *ngIf="!loading && !errorMessage">
+    <article
+      class="application-card"
+      *ngFor="let application of applications"
+    >
+      <h2>{{ application.job_title }}</h2>
+
+      <p>
+        <strong>Company:</strong>
+        {{ application.company_name || 'Not specified' }}
+      </p>
+
+      <p>
+        <strong>Location:</strong>
+        {{ application.location || 'Not specified' }}
+      </p>
+
+      <p>
+        <strong>Employment:</strong>
+        {{ application.employment_type.replace('_', ' ') }}
+      </p>
+
+      <p>
+        <strong>Applied on:</strong>
+        {{ application.application_date | date:'mediumDate' }}
+      </p>
+
+      <p>
+        <strong>Status:</strong>
+        <span class="status">{{ application.status.replace('_', ' ') }}</span>
+      </p>
+
+      <small>Application ID: {{ application.application_id }}</small>
+    </article>
+  </div>
+</div>

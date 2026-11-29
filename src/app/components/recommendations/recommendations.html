@@ -1,0 +1,70 @@
+
+<div class="recommendations-page">
+  <h1>Job Recommendations</h1>
+  <p class="subtitle">
+    Jobs ranked by how closely your skills match the requirements.
+  </p>
+
+  <button type="button" (click)="loadRecommendations()" [disabled]="loading">
+    {{ loading ? 'Loading...' : 'Refresh Recommendations' }}
+  </button>
+
+  <p *ngIf="loading">Finding jobs that match your skills...</p>
+
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="infoMessage" class="info">
+    {{ infoMessage }}
+  </p>
+
+  <p *ngIf="!loading && !errorMessage && jobs.length === 0 && !infoMessage">
+    No job recommendations are available yet.
+  </p>
+
+  <div class="job-list">
+    <article class="job-card" *ngFor="let job of jobs">
+      <div class="match-header">
+        <h2>{{ job.job_title }}</h2>
+        <span class="match-score">{{ job.match_percentage }}% Match</span>
+      </div>
+
+      <p><strong>Company:</strong> {{ job.company_name || 'Not specified' }}</p>
+      <p><strong>Location:</strong> {{ job.location || 'Not specified' }}</p>
+      <p><strong>Employment:</strong> {{ job.employment_type.replace('_', ' ') }}</p>
+      <p><strong>Required skills:</strong> {{ job.skills }}</p>
+
+      <p *ngIf="job.matched_skills.length > 0">
+        <strong>Your matching skills:</strong>
+        {{ job.matched_skills.join(', ') }}
+      </p>
+
+      <p *ngIf="job.matched_skills.length === 0">
+        <strong>Your matching skills:</strong> No exact matches yet
+      </p>
+
+      <p>{{ job.description }}</p>
+
+      <p *ngIf="job.salary != null">
+        <strong>Salary:</strong> {{ job.salary }}
+      </p>
+
+      <button
+        type="button"
+        (click)="applyForJob(job)"
+        [disabled]="applyingJobId === job.job_id"
+      >
+        {{ applyingJobId === job.job_id ? 'Applying...' : 'Apply Now' }}
+      </button>
+
+      <p *ngIf="applicationMessages[job.job_id]" class="success">
+        {{ applicationMessages[job.job_id] }}
+      </p>
+
+      <p *ngIf="applicationErrors[job.job_id]" class="error">
+        {{ applicationErrors[job.job_id] }}
+      </p>
+    </article>
+  </div>
+</div>

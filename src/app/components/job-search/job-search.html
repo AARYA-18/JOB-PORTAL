@@ -1,0 +1,72 @@
+
+<div class="job-search-container">
+  <h1>Find Your Next Job</h1>
+  <p class="subtitle">Explore opportunities that match your skills.</p>
+
+  <div class="filters">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="applyFilters()"
+      placeholder="Search job title, skills or keywords"
+    />
+
+    <input
+      type="text"
+      [(ngModel)]="locationFilter"
+      (ngModelChange)="applyFilters()"
+      placeholder="Filter by location"
+    />
+  </div>
+
+  <p *ngIf="loading">Loading jobs...</p>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+    <button type="button" (click)="loadJobs()">Try Again</button>
+  </div>
+
+  <p *ngIf="!loading && !errorMessage">
+    {{ filteredJobs.length }} job(s) found
+  </p>
+
+  <div class="job-list">
+    <article class="job-card" *ngFor="let job of filteredJobs">
+      <h2>{{ job.job_title }}</h2>
+      <p class="location">{{ job.location || 'Location not specified' }}</p>
+
+      <p>{{ job.description }}</p>
+
+      <p><strong>Skills:</strong> {{ job.skills }}</p>
+      <p><strong>Qualification:</strong> {{ job.qualification || 'Not specified' }}</p>
+      <p><strong>Experience:</strong> {{ job.experience || 'Not specified' }}</p>
+      <p><strong>Employment:</strong> {{ job.employment_type.replace('_', ' ') }}</p>
+      <p *ngIf="job.salary != null"><strong>Salary:</strong> {{ job.salary }}</p>
+
+      <small>Job ID: {{ job.job_id }}</small>
+      
+<button
+  type="button"
+  (click)="applyForJob(job)"
+  [disabled]="applyingJobId === job.job_id"
+>
+  {{ applyingJobId === job.job_id ? 'Applying...' : 'Apply Now' }}
+</button>
+
+<p *ngIf="getApplicationMessage(job.job_id)" class="success">
+  {{ getApplicationMessage(job.job_id) }}
+</p>
+
+<p *ngIf="getApplicationError(job.job_id)" class="error">
+  {{ getApplicationError(job.job_id) }}
+</p>
+
+
+
+    </article>
+  </div>
+
+  <p *ngIf="!loading && !errorMessage && filteredJobs.length === 0">
+    No jobs match your search. Try different keywords or location.
+  </p>
+</div>

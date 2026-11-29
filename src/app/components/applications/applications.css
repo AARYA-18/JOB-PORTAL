@@ -1,0 +1,40 @@
+
+.applications-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.application-list {
+  display: grid;
+  gap: 18px;
+}
+
+.application-card {
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.application-card h2 {
+  margin-top: 0;
+}
+
+.status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #e8f2ff;
+  color: #174ea6;
+  font-weight: 600;
+}
+
+.error-message {
+  color: #b42318;
+}

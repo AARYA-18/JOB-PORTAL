@@ -1,0 +1,43 @@
+
+<div class="applications-container">
+  <h1>Candidate Applications</h1>
+  <p class="subtitle">Review candidates who applied to your jobs.</p>
+
+  <p *ngIf="loading">Loading applications...</p>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+    <button type="button" (click)="loadApplications()">Try Again</button>
+  </div>
+
+  <p *ngIf="!loading && !errorMessage && applications.length === 0">
+    No applications have been submitted to your jobs yet.
+  </p>
+
+  <div *ngIf="!loading && !errorMessage" class="application-list">
+    <article class="application-card" *ngFor="let application of applications">
+      <h2>{{ application.job_title }}</h2>
+      <p><strong>Company:</strong> {{ application.company_name || 'Not specified' }}</p>
+      <p><strong>Candidate:</strong> {{ application.candidate_name }}</p>
+      <p><strong>Email:</strong> {{ application.candidate_email }}</p>
+      <p><strong>Applied:</strong> {{ application.application_date | date:'mediumDate' }}</p>
+      <div class="status-control">
+  <label [for]="'status-' + application.application_id">
+    Application Status:
+  </label>
+
+  <select
+    [id]="'status-' + application.application_id"
+    [value]="application.status"
+    (change)="updateStatus(application, $any($event.target).value)"
+  >
+    <option value="APPLIED">Applied</option>
+    <option value="SHORTLISTED">Shortlisted</option>
+    <option value="REJECTED">Rejected</option>
+    <option value="HIRED">Hired</option>
+  </select>
+</div>
+      <small>Application ID: {{ application.application_id }}</small>
+    </article>
+  </div>
+</div>

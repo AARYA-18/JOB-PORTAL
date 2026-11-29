@@ -1,0 +1,26 @@
+
+.jobs-page {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.job-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 16px 0;
+  background: #fff;
+}
+
+.job-card h3 {
+  margin-top: 0;
+}
+
+.error {
+  color: #b42318;
+}
+
+a {
+  color: #2563eb;
+}

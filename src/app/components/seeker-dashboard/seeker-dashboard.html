@@ -1,0 +1,135 @@
+<div class="dashboard">
+
+  <!-- NAVBAR -->
+
+  <header class="dashboard-header">
+
+    <div class="logo">
+      JobPortal
+    </div>
+
+    <div class="user-area">
+
+      <span>
+        Welcome,
+        {{ user?.name }}
+      </span>
+
+      <button
+        (click)="logout()"
+      >
+        Logout
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- CONTENT -->
+
+  <main class="dashboard-content">
+
+    <div class="welcome">
+
+      <h1>
+        Welcome, {{ user?.name }}!
+      </h1>
+
+      <p>
+        Find your next career opportunity.
+      </p>
+
+    </div>
+
+
+    <!-- DASHBOARD CARDS -->
+
+    <div class="dashboard-grid">
+
+      <a
+        routerLink="/jobs"
+        class="dashboard-card"
+      >
+
+        <div class="icon">
+          🔍
+        </div>
+
+        <h2>
+          Find Jobs
+        </h2>
+
+        <p>
+          Search and explore available
+          job opportunities.
+        </p>
+
+      </a>
+
+
+      <a
+        routerLink="/seeker/profile"
+        class="dashboard-card"
+      >
+
+        <div class="icon">
+          👤
+        </div>
+
+        <h2>
+          My Profile
+        </h2>
+
+        <p>
+          Update your education, skills
+          and professional information.
+        </p>
+
+      </a>
+
+
+      <a
+        routerLink="/seeker/applications"
+        class="dashboard-card"
+      >
+
+        <div class="icon">
+          📄
+        </div>
+
+        <h2>
+          My Applications
+        </h2>
+
+        <p>
+          Track the jobs you have applied for.
+        </p>
+
+      </a>
+
+
+      <a
+        routerLink="/recommendations"
+        class="dashboard-card"
+      >
+
+        <div class="icon">
+          🎯
+        </div>
+
+        <h2>
+          Job Recommendations
+        </h2>
+
+        <p>
+          Discover jobs matching your skills.
+        </p>
+
+      </a>
+
+    </div>
+
+  </main>
+
+</div>

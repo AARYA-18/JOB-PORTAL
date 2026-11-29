@@ -1,0 +1,157 @@
+
+<div class="company-page">
+
+  <!-- Page Heading -->
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">RECRUITER WORKSPACE</span>
+      <h2>Company Profile</h2>
+      <p>Build your company's presence and let job seekers know more about you.</p>
+    </div>
+
+    <a routerLink="/recruiter" class="back-link">
+      <span>←</span> Dashboard
+    </a>
+  </div>
+
+  <!-- Loading -->
+  <div class="status-card loading-card" *ngIf="loading">
+    <div class="loader"></div>
+    <p>Loading your company profile...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="alert error-alert" *ngIf="errorMessage">
+    <span class="alert-icon">!</span>
+    <span>{{ errorMessage }}</span>
+  </div>
+
+  <!-- Success -->
+  <div class="alert success-alert" *ngIf="successMessage">
+    <span class="alert-icon">✓</span>
+    <span>{{ successMessage }}</span>
+  </div>
+
+  <div class="profile-layout" *ngIf="!loading && !errorMessage">
+
+    <!-- Main Profile Form -->
+    <div class="main-column">
+
+      <!-- Company Banner -->
+      <div class="company-banner">
+        <div class="banner-content">
+          <span class="banner-label">YOUR COMPANY IDENTITY</span>
+          <h3>Make your company stand out.</h3>
+          <p>Keep your company information updated and professional.</p>
+        </div>
+        <div class="banner-decoration">✦</div>
+      </div>
+
+      <!-- Company Information -->
+      <div class="profile-card">
+
+        <div class="company-identity">
+          <div class="company-avatar">
+            {{ profile.company_name?.charAt(0)?.toUpperCase() || 'C' }}
+          </div>
+
+          <div class="identity-text">
+            <h3>{{ profile.company_name || 'Your Company Name' }}</h3>
+            <p>Recruiter Company Profile</p>
+          </div>
+
+          <span class="profile-tag">COMPANY</span>
+        </div>
+
+        <div class="card-divider"></div>
+
+        <div class="section-heading">
+          <div>
+            <h3>Company Information</h3>
+            <p>Update the details associated with your recruiter account.</p>
+          </div>
+          <span class="section-icon">✎</span>
+        </div>
+
+        <form (ngSubmit)="saveProfile()">
+
+          <!-- Company Name -->
+          <div class="form-group">
+            <label for="companyName">
+              Company Name <span class="required">*</span>
+            </label>
+
+            <input
+              id="companyName"
+              name="company_name"
+              type="text"
+              [(ngModel)]="profile.company_name"
+              placeholder="Enter your company name"
+              required
+            />
+
+            <small>The official name of your organization.</small>
+          </div>
+
+          <!-- Company Details -->
+          <div class="form-group">
+            <label for="companyDetails">About Your Company</label>
+
+            <textarea
+              id="companyDetails"
+              name="company_details"
+              rows="7"
+              [(ngModel)]="profile.company_details"
+              placeholder="Tell job seekers about your company, its mission, services, work culture, and opportunities..."
+            ></textarea>
+
+            <small>
+              Share information that helps candidates understand your organization.
+            </small>
+          </div>
+
+          <!-- Actions -->
+          <div class="form-actions">
+            <span class="required-note">* Required field</span>
+
+            <button type="submit" [disabled]="saving">
+              <span>{{ saving ? 'Saving Changes...' : '✓ Save Changes' }}</span>
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <aside class="side-column">
+
+      <div class="side-card preview-card">
+        <span class="side-label">PROFILE PREVIEW</span>
+        <div class="preview-avatar">
+          {{ profile.company_name?.charAt(0)?.toUpperCase() || 'C' }}
+        </div>
+
+        <h3>{{ profile.company_name || 'Your Company Name' }}</h3>
+        <p class="preview-role">Recruiter Organization</p>
+
+        <div class="preview-divider"></div>
+
+        <p class="preview-description">
+          {{ profile.company_details || 'Your company description will appear here. Add details about your organization to introduce your company to job seekers.' }}
+        </p>
+      </div>
+
+      <div class="side-card tip-card">
+        <div class="tip-icon">✦</div>
+        <h3>Profile Tip</h3>
+        <p>
+          A clear company description helps candidates understand your
+          organization, your work culture, and the opportunities you offer.
+        </p>
+      </div>
+
+    </aside>
+  </div>
+
+</div>

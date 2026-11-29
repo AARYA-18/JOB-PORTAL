@@ -1,0 +1,127 @@
+<div class="login-page">
+
+  <div class="login-card">
+
+    <div class="logo-section">
+
+      <div class="logo-icon">
+        💼
+      </div>
+
+      <h1>Job Portal</h1>
+
+      <p>
+        Find your next opportunity
+      </p>
+
+    </div>
+
+
+    <div class="form-section">
+
+      <h2>Welcome Back</h2>
+
+      <p class="form-description">
+        Login to continue to your account
+      </p>
+
+
+      <form
+        #loginForm="ngForm"
+        (ngSubmit)="login()"
+      >
+
+
+        <div class="form-group">
+
+          <label for="email">
+            Email Address
+          </label>
+
+          <input
+            id="email"
+            type="email"
+            name="email"
+            [(ngModel)]="loginData.email"
+            #email="ngModel"
+            required
+            email
+            placeholder="Enter your email"
+          >
+
+          <small
+            class="error"
+            *ngIf="email.invalid && email.touched"
+          >
+            Please enter a valid email address.
+          </small>
+
+        </div>
+
+
+
+        <div class="form-group">
+
+          <label for="password">
+            Password
+          </label>
+
+          <input
+            id="password"
+            type="password"
+            name="password"
+            [(ngModel)]="loginData.password"
+            #password="ngModel"
+            required
+            minlength="6"
+            placeholder="Enter your password"
+          >
+
+          <small
+            class="error"
+            *ngIf="password.invalid && password.touched"
+          >
+            Password must contain at least 6 characters.
+          </small>
+
+        </div>
+
+
+        <button
+          type="submit"
+          class="login-button"
+          [disabled]="loginForm.invalid"
+        >
+          Login
+        </button>
+
+
+        <!-- MESSAGE -->
+
+        <p
+          class="message"
+          *ngIf="message"
+        >
+          {{ message }}
+        </p>
+
+      </form>
+
+
+      <div class="register-link">
+
+        <span>
+          Don't have an account?
+        </span>
+
+        <a routerLink="/register">
+          Create an account
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,30 @@
+
+<div class="jobs-page">
+  <h2>My Posted Jobs</h2>
+
+  <p *ngIf="loading">Loading your jobs...</p>
+
+  <p class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <div *ngIf="!loading && !errorMessage && jobs.length === 0">
+    <p>You haven't posted any jobs yet.</p>
+    <a routerLink="/recruiter/post-job">Post Your First Job</a>
+  </div>
+
+  <article class="job-card" *ngFor="let job of jobs">
+    <h3>{{ job.job_title }}</h3>
+    <p><strong>Company:</strong> {{ job.company_name || 'Not specified' }}</p>
+    <p><strong>Location:</strong> {{ job.location || 'Not specified' }}</p>
+    <p><strong>Employment:</strong> {{ job.employment_type }}</p>
+    <p><strong>Salary:</strong> {{ job.salary || 'Not specified' }}</p>
+    <p><strong>Skills:</strong> {{ job.skills }}</p>
+    <p><strong>Posted:</strong> {{ job.posted_date | date:'mediumDate' }}</p>
+    <p>{{ job.description }}</p>
+  </article>
+
+  <p>
+    <a routerLink="/recruiter">Back to Dashboard</a>
+  </p>
+</div>
